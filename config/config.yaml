@@ -1,0 +1,70 @@
+samplesheet: config/samples.tsv
+results_dir: results
+
+reference:
+  # Bowtie2 index prefix, e.g. /ref/hg38/bowtie2/hg38 for hg38.1.bt2.
+  bowtie2_index: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/bowtie2_index/mm10_no_alt_analysis_set_ENCODE.fasta/mm10_no_alt_analysis_set_ENCODE.fasta
+  chrom_sizes: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/mm10_no_alt.chrom.sizes.tsv
+  blacklist_bed: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/ataqc/mm10.blacklist.bed
+  # Optional BED6 file. Leave empty to skip the TSS heatmap/profile.
+  tss_bed: ""
+
+spikein:
+  enabled: false
+  # Commonly an E. coli Bowtie2 index for CUT&Tag spike-in normalization.
+  bowtie2_index: /path/to/reference/ecoli/bowtie2/ecoli
+  scale_constant: 10000
+
+preprocessing:
+  fastp:
+    qualified_quality_phred: 20
+    length_required: 20
+    detect_adapter_for_pe: true
+    extra: ""
+
+alignment:
+  mapq: 20
+  min_insert_size: 10
+  max_insert_size: 2000
+  bowtie2_extra: "--very-sensitive --no-mixed --no-discordant"
+  # CUT&Tag duplicates may be biological. Mark them always; remove only if justified.
+  remove_duplicates: false
+  max_fragment_length: 2000
+
+coverage:
+  # cpm, spikein, or none. "spikein" requires spikein.enabled=true.
+  normalization: cpm
+
+peak_calling:
+  # Determines which peaks are used for FRiP and consensus peaks.
+  primary: macs2
+  # Set to 2 to retain only regions observed in at least two replicates.
+  consensus_min_replicates: 1
+  macs2:
+    enabled: true
+    genome_size: mm # hs
+    qvalue: 0.01
+    broad: false
+    broad_cutoff: 0.1
+    extra: ""
+  seacr:
+    enabled: false
+    # Copy SEACR_1.3.sh into the project or provide an absolute local path.
+    script: resources/seacr/SEACR_1.3.sh
+    threshold: "0.01"
+    normalization: norm
+    stringency: stringent
+
+qc:
+  correlation_bin_size: 1000
+  tss_upstream: 2000
+  tss_downstream: 2000
+  tss_bin_size: 25
+
+threads:
+  fastp: 4
+  fastqc: 2
+  bowtie2: 12
+  samtools: 4
+  deeptools: 8
+  multiqc: 2

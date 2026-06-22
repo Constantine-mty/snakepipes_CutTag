@@ -1,0 +1,5 @@
+sample	condition	replicate	role	control	fastq_r1	fastq_r2
+H3K27ac_rep1	H3K27ac	1	target	IgG_rep1	/data/fastq/H3K27ac_rep1_R1.fastq.gz	/data/fastq/H3K27ac_rep1_R2.fastq.gz
+H3K27ac_rep2	H3K27ac	2	target	IgG_rep1	/data/fastq/H3K27ac_rep2_R1.fastq.gz	/data/fastq/H3K27ac_rep2_R2.fastq.gz
+IgG_rep1	IgG	1	control	.	/data/fastq/IgG_rep1_R1.fastq.gz	/data/fastq/IgG_rep1_R2.fastq.gz
+

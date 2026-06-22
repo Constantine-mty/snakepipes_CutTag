@@ -1,0 +1,13 @@
+executor: slurm
+jobs: 100
+latency-wait: 120
+rerun-incomplete: true
+printshellcmds: true
+show-failed-logs: true
+keep-going: true
+default-resources:
+  mem_mb: 8000
+  runtime: 240
+  slurm_account: your_account
+  slurm_partition: your_partition
+
