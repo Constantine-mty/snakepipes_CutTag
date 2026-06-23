@@ -1,0 +1,7 @@
+sample	condition	replicate	role	control	fastq_r1	fastq_r2
+H3K27me3_rep1	H3K27me3	1	target	IgG_rep1	./demo/data/raw_fastq/SRR11074240_1.fastq.gz	./demo/data/raw_fastq/SRR11074240_2.fastq.gz
+H3K27me3_rep2	H3K27me3	2	target	IgG_rep2	./demo/data/raw_fastq/SRR12246717_1.fastq.gz	./demo/data/raw_fastq/SRR12246717_2.fastq.gz
+H3K4me3_rep1	H3K4me3	1	target	IgG_rep1	./demo/data/raw_fastq/SRR11074254_1.fastq.gz	./demo/data/raw_fastq/SRR11074254_2.fastq.gz
+H3K4me3_rep2	H3K4me3	2	target	IgG_rep2	./demo/data/raw_fastq/SRR11074258_1.fastq.gz	./demo/data/raw_fastq/SRR11074258_2.fastq.gz
+IgG_rep1	IgG	1	control	.	./demo/data/raw_fastq/SRR11923224_1.fastq.gz	./demo/data/raw_fastq/SRR11923224_2.fastq.gz
+IgG_rep2	IgG	2	control	.	./demo/data/raw_fastq/SRR8754611_1.fastq.gz,./demo/data/raw_fastq/SRR8754612_1.fastq.gz	./demo/data/raw_fastq/SRR8754611_2.fastq.gz,./demo/data/raw_fastq/SRR8754612_2.fastq.gz

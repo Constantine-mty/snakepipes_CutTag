@@ -1,13 +1,23 @@
-samplesheet: config/samples.tsv
-results_dir: results
+samplesheet: config/demo.tsv
+results_dir: results.demo
 
+# for mouse
+# reference:
+#   # Bowtie2 index prefix, e.g. /ref/hg38/bowtie2/hg38 for hg38.1.bt2.
+#   bowtie2_index: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/bowtie2_index/mm10_no_alt_analysis_set_ENCODE.fasta/mm10_no_alt_analysis_set_ENCODE.fasta
+#   chrom_sizes: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/mm10_no_alt.chrom.sizes.tsv
+#   blacklist_bed: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/ataqc/mm10.blacklist.bed
+#   # Optional BED6 file. Leave empty to skip the TSS heatmap/profile.
+#   tss_bed: ""
+
+# for human
 reference:
   # Bowtie2 index prefix, e.g. /ref/hg38/bowtie2/hg38 for hg38.1.bt2.
-  bowtie2_index: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/bowtie2_index/mm10_no_alt_analysis_set_ENCODE.fasta/mm10_no_alt_analysis_set_ENCODE.fasta
-  chrom_sizes: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/mm10_no_alt.chrom.sizes.tsv
-  blacklist_bed: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/mm10/ataqc/mm10.blacklist.bed
+  bowtie2_index: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/hg38/bowtie2_index/GRCh38_no_alt_analysis_set_GCA_000001405.15.fasta/GRCh38_no_alt_analysis_set_GCA_000001405.15.fasta
+  chrom_sizes: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/hg38/GRCh38_EBV.chrom.sizes.tsv
+  blacklist_bed: /media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/hg38/ataqc/hg38.blacklist.bed
   # Optional BED6 file. Leave empty to skip the TSS heatmap/profile.
-  tss_bed: ""
+  tss_bed: "/media/desk16/MaTianyu/Pipeline/snakepipes_ATAC-seq/ref_data/hg38/ataqc/hg38.tss.bed"
 
 spikein:
   enabled: false
@@ -25,11 +35,11 @@ preprocessing:
 alignment:
   mapq: 20
   min_insert_size: 10
-  max_insert_size: 2000
-  bowtie2_extra: "--very-sensitive --no-mixed --no-discordant"
+  max_insert_size: 700
+  bowtie2_extra: "--end-to-end --very-sensitive --no-mixed --no-discordant --phred33"
   # CUT&Tag duplicates may be biological. Mark them always; remove only if justified.
   remove_duplicates: false
-  max_fragment_length: 2000
+  max_fragment_length: 700
 
 coverage:
   # cpm, spikein, or none. "spikein" requires spikein.enabled=true.
@@ -42,13 +52,13 @@ peak_calling:
   consensus_min_replicates: 1
   macs2:
     enabled: true
-    genome_size: mm # hs
+    genome_size: hs # hs / mm
     qvalue: 0.01
     broad: false
     broad_cutoff: 0.1
     extra: ""
   seacr:
-    enabled: false
+    enabled: true
     # Copy SEACR_1.3.sh into the project or provide an absolute local path.
     script: resources/seacr/SEACR_1.3.sh
     threshold: "0.01"
@@ -57,8 +67,8 @@ peak_calling:
 
 qc:
   correlation_bin_size: 1000
-  tss_upstream: 2000
-  tss_downstream: 2000
+  tss_upstream: 1000
+  tss_downstream: 1000
   tss_bin_size: 25
 
 threads:

@@ -164,6 +164,7 @@ Slurm profile 需要 Snakemake 8 的 Slurm executor plugin。安装插件后，�
 
 ```bash
 snakemake --profile profiles/slurm --configfile config/config.yaml
+snakemake --profile profiles/local --configfile config/config.yaml
 ```
 
 ## 关键分析选择

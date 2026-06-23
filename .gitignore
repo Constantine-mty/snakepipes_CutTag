@@ -1,4 +1,7 @@
 .snakemake/
 ref_data/
 cuttag_env/
-results/
+results*/
+demo/
+
+
